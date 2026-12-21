@@ -18,6 +18,7 @@ collections:
     output: false
 
 exclude:
+  - netlify.toml
   - scripts
   - tests
   - README.md

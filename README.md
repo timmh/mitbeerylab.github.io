@@ -1,15 +1,19 @@
 # BeeryLab website
 
-The [test site](https://timm.haucke.xyz/mitbeerylab.github.io/) is a Jekyll project site. Open the [Decap editor](https://timm.haucke.xyz/mitbeerylab.github.io/admin/) to publish changes to `timmh/mitbeerylab.github.io` on `main`. GitHub Pages rebuilds the site after each publish.
+[GitHub Pages](https://timm.haucke.xyz/mitbeerylab.github.io/) serves the Jekyll site. The [Decap editor](https://helpful-faun-a6b88b.netlify.app/) runs on Netlify. The site's [admin link](https://timm.haucke.xyz/mitbeerylab.github.io/admin/) sends editors there before login.
 
-## Set up the hosted editor
+## Editor access
 
-1. Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The test site uses the account's domain and the repository subpath. Leave the repository's custom domain unset.
-2. Configure a [GitHub OAuth provider for Decap](https://decapcms.org/docs/github-backend/). The default provider is Netlify. If you manage the editor hostname there, [register the GitHub OAuth app and install the provider](https://docs.netlify.com/manage/security/secure-access-to-sites/oauth-provider-tokens/) with callback URL `https://api.netlify.com/auth/done`.
-3. For a site hosted entirely outside Netlify, you can instead deploy a [Decap-compatible OAuth service](https://decapcms.org/docs/backends-overview/) and set `backend.base_url` in `admin/config.yml` to its HTTPS origin. Use the service's callback URL in the GitHub OAuth app and allow the editor origin `https://timm.haucke.xyz`. The default login endpoint is `/auth`.
-4. Keep the client secret with the OAuth provider. Grant editors write access to the repository. Test **Login with GitHub** and publish a small change.
+Use **Login with GitHub**. Manage editors through [GitHub repository access](https://github.com/timmh/mitbeerylab.github.io/settings/access). Editors need write access to `timmh/mitbeerylab.github.io` and permission to push to `main`. Each publish creates a commit using the editor's GitHub account and triggers the Pages workflow. No separate Netlify editor accounts are needed.
 
-When moving the site, update `url` and `baseurl` in `_config.yml`, the GitHub repository and `site_url` in `admin/config.yml`, and the OAuth provider's allowed origin. Use an empty `baseurl` for a root deployment.
+## Deploy the editor
+
+1. Connect the [Netlify project](https://app.netlify.com/projects/helpful-faun-a6b88b) to `timmh/mitbeerylab.github.io` with production branch `main`. Use the repository root as the base directory. `netlify.toml` publishes the static `admin/` directory at the Netlify domain root. For a manual deploy, upload the contents of `admin/` to this same project.
+2. Keep the existing [Netlify GitHub OAuth provider](https://docs.netlify.com/manage/security/secure-access-to-sites/oauth-provider-tokens/) with GitHub callback URL `https://api.netlify.com/auth/done`. Keep the client secret in Netlify. Sign in from the project's production hostname so the OAuth popup can return its result to Decap.
+3. Verify the [editor](https://helpful-faun-a6b88b.netlify.app/) and [configuration](https://helpful-faun-a6b88b.netlify.app/config.yml) load before publishing the GitHub Pages redirect. In GitHub **Settings → Pages**, keep **GitHub Actions** as the source and leave the repository custom domain unset.
+4. Test the site's admin link with a GitHub collaborator. Publish a small edit and check the commit on `main` and the Pages deployment.
+
+If the Netlify hostname changes, update the editor URL in `admin/index.html` and `backend.site_domain` in `admin/config.yml`. If the public site moves, update `url` and `baseurl` in `_config.yml` and `site_url` in `admin/config.yml`.
 
 ## Edit locally
 
@@ -23,7 +27,7 @@ jekyll serve --destination /tmp/beerylab-site
 npx decap-server
 ```
 
-Open the [local editor](http://localhost:4000/mitbeerylab.github.io/admin/). The local proxy's **Login** button enables file editing in your checkout. If the button says **Login with GitHub**, check that the proxy is running before publishing. The GitHub backend writes to the remote branch. Keep the local proxy on loopback.
+Open the [local editor](http://localhost:4000/mitbeerylab.github.io/admin/). The local proxy's **Login** button enables file editing in your checkout. If you see **Login with GitHub**, check that the proxy is running and reload the page before editing. Keep the local proxy on loopback.
 
 ## Edit content
 

@@ -8,6 +8,18 @@
     <link rel="cms-config-url" type="text/yaml" href="./config.yml">
   </head>
   <body>
-    <script src="https://cdn.jsdelivr.net/npm/decap-cms@3.20.0/dist/decap-cms.js"></script>
+    <script>
+      // Start OAuth on the Netlify origin that receives the popup response.
+      const editor = new URL("https://helpful-faun-a6b88b.netlify.app/");
+      const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+      if (!local && location.origin !== editor.origin) {
+        if (location.hash.startsWith("#/")) editor.hash = location.hash;
+        location.replace(editor.href);
+      } else {
+        const cms = document.createElement("script");
+        cms.src = "https://cdn.jsdelivr.net/npm/decap-cms@3.20.0/dist/decap-cms.js";
+        document.body.appendChild(cms);
+      }
+    </script>
   </body>
 </html>
