@@ -3,6 +3,9 @@ backend:
   repo: timmh/mitbeerylab.github.io
   branch: main
   auth_scope: public_repo
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+  site_domain: helpful-faun-a6b88b.netlify.app
 
 local_backend: true
 site_url: https://timm.haucke.xyz/mitbeerylab.github.io
