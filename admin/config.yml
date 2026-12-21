@@ -1,0 +1,287 @@
+backend:
+  name: github
+  repo: timmh/mitbeerylab.github.io
+  branch: main
+  auth_scope: public_repo
+
+local_backend: true
+site_url: https://timm.haucke.xyz/mitbeerylab.github.io
+media_folder: images/uploads
+public_folder: images/uploads
+editor:
+  preview: false
+
+collections:
+  - name: publications
+    label: Publications
+    label_singular: Publication
+    folder: _publications
+    extension: md
+    format: yaml-frontmatter
+    create: true
+    preview_path: publications
+    summary: "{{fields.year}} • {{title}}"
+    sortable_fields:
+      - {field: year, default_sort: desc}
+      - title
+    fields:
+      - {name: title, label: Title, widget: string}
+      - {name: year, label: Year, widget: number, value_type: int, min: 1900}
+      - {name: authors, label: Authors, widget: text}
+      - {name: journal, label: Journal or conference, widget: string, required: false}
+      - {name: paper_url, label: Paper URL, widget: string, required: false}
+      - {name: doi, label: DOI, widget: string, required: false}
+      - {name: volume, label: Volume, widget: string, required: false}
+      - {name: issue, label: Issue, widget: string, required: false}
+      - {name: pages, label: Pages, widget: string, required: false}
+      - {name: preprint, label: Preprint identifier, widget: string, required: false}
+      - {name: preprint_url, label: Preprint URL, widget: string, required: false}
+      - &themes
+        name: themes
+        label: Research themes
+        widget: relation
+        collection: research
+        file: research_themes
+        search_fields: ["items.*.name"]
+        value_field: "items.*.name"
+        multiple: true
+        required: false
+      - name: hide
+        label: Hide from the site
+        widget: boolean
+        required: false
+        default: false
+        hint: Hide unwanted papers here. Deleting the file allows Scholar to import it again.
+      - {name: scholar_id, widget: hidden, required: false}
+
+  - name: research
+    label: Projects and themes
+    preview_path: projects
+    files:
+      - name: projects
+        label: Projects
+        file: _data/software.yml
+        fields:
+          - name: items
+            label: Projects
+            widget: list
+            summary: "{{fields.title}}"
+            collapsed: true
+            fields:
+              - {name: title, label: Title, widget: string}
+              - name: publication_date
+                label: Publication date
+                widget: datetime
+                format: YYYY-MM-DD
+                date_format: YYYY-MM-DD
+                time_format: false
+              - {name: description, label: Description, widget: text}
+              - {name: image, label: Image, widget: image, required: false}
+              - {name: authors, label: Authors, widget: string, required: false}
+              - *themes
+              - name: links
+                label: Links
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - {name: label, label: Label, widget: string}
+                  - {name: url, label: URL, widget: string}
+              - {name: deprecated, label: Deprecated, widget: boolean, default: false, required: false}
+      - name: research_themes
+        label: Research themes
+        file: _data/research_themes.yml
+        fields:
+          - name: items
+            label: Themes
+            widget: list
+            summary: "{{fields.name}}"
+            hint: After renaming a theme, update projects and papers that use its old name.
+            fields:
+              - {name: name, label: Name, widget: string}
+              - {name: color, label: Badge color, widget: color}
+              - {name: darker_color, label: Selected color, widget: color}
+
+  - name: outreach
+    label: Talks and teaching
+    preview_path: talksteaching
+    files:
+      - name: activities
+        label: Activities
+        file: _data/outreach.json
+        format: json
+        fields:
+          - name: items
+            label: Activities
+            widget: list
+            collapsed: true
+            summary: "{{fields.publish_date}} • {{fields.title}}"
+            fields:
+              - {name: title, label: Title, widget: string}
+              - name: type
+                label: Activity
+                widget: select
+                options:
+                  - {label: Talk, value: talk}
+                  - {label: Teaching and community building, value: teaching}
+              - name: publish_date
+                label: Date
+                widget: datetime
+                format: YYYY-MM-DD
+                date_format: YYYY-MM-DD
+                time_format: false
+                hint: For teaching, choose the first day of the month. Only the month and year appear.
+              - {name: speaker, label: Speakers or instructors, widget: string, required: false}
+              - {name: host, label: Host or institution, widget: string, required: false}
+              - {name: external, label: Link, widget: string, required: false}
+
+  - name: homepage
+    label: Home and news
+    files:
+      - name: welcome
+        label: Welcome
+        file: _pages/home.md
+        fields: &page_fields
+          - {name: title, label: Page title, widget: string}
+          - {name: excerpt, label: Page description, widget: text}
+          - {name: body, label: Content, widget: markdown, modes: [raw]}
+      - name: news
+        label: News
+        file: _data/news.yml
+        fields:
+          - name: items
+            label: News
+            hint: Put the newest stories first. The first four appear on the homepage.
+            widget: list
+            collapsed: true
+            summary: "{{fields.date}} • {{fields.headline}}"
+            fields:
+              - {name: date, label: Month and year, widget: string, hint: December 2026}
+              - {name: headline, label: Headline, widget: text}
+              - {name: link, label: Link, widget: string, required: false}
+      - name: carousel
+        label: Homepage slides
+        file: _data/carousel.yml
+        fields:
+          - name: items
+            label: Slides
+            hint: The ten newest slides appear on the homepage.
+            widget: list
+            collapsed: true
+            summary: "{{fields.title}}"
+            fields:
+              - {name: title, label: Title, widget: string}
+              - {name: description, label: Caption, widget: string}
+              - {name: image, label: Wide image, widget: image}
+              - {name: link, label: Link, widget: string, required: false}
+              - {name: date, label: Date, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false}
+
+  - name: people
+    label: People
+    preview_path: people
+    files:
+      - name: pi
+        label: Principal investigator
+        file: _data/pi.yml
+        media_folder: /images/teampic
+        public_folder: ""
+        fields: &profile
+          - {name: name, label: Name, widget: string}
+          - {name: info, label: Position, widget: string}
+          - {name: photo, label: Photo, widget: image, choose_url: false}
+          - {name: description, label: Biography, widget: text}
+          - {name: website, label: Website, widget: string, required: false}
+          - name: google_scholar
+            label: Google Scholar URL
+            widget: string
+            required: false
+            hint: The publication importer reads the principal investigator’s profile.
+            pattern: ['[?&]user=[A-Za-z0-9_-]+', 'Use the Google Scholar profile link containing user=']
+          - {name: github, label: GitHub URL, widget: string, required: false}
+          - {name: linkedin, label: LinkedIn URL, widget: string, required: false}
+          - {name: twitter, label: Twitter URL, widget: string, required: false}
+          - {name: instagram, label: Instagram URL, widget: string, required: false}
+          - {name: youtube, label: YouTube URL, widget: string, required: false}
+      - name: postdocs
+        label: Postdocs and research scientists
+        file: _data/postdocs.yml
+        media_folder: /images/teampic
+        public_folder: ""
+        fields:
+          - {name: items, label: Postdocs and research scientists, widget: list, summary: "{{fields.name}}", collapsed: true, fields: *profile}
+      - name: grad_students
+        label: Graduate students
+        file: _data/grad_students.yml
+        media_folder: /images/teampic
+        public_folder: ""
+        fields:
+          - {name: items, label: Graduate students, widget: list, summary: "{{fields.name}}", collapsed: true, fields: *profile}
+      - name: msvisit
+        label: Masters and visiting students
+        file: _data/msvisit.yml
+        fields: &students
+          - name: items
+            label: Students
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - {name: name, label: Name, widget: string}
+              - {name: info, label: Position, widget: string, required: false}
+      - name: undergrads
+        label: Undergraduates
+        file: _data/undergrads.yml
+        fields: *students
+      - name: alumni
+        label: Alumni
+        file: _data/alumni.yml
+        fields:
+          - name: items
+            label: Alumni
+            widget: list
+            collapsed: true
+            summary: "{{fields.name}}"
+            fields:
+              - {name: name, label: Name, widget: string}
+              - {name: previous, label: Lab position, widget: string}
+              - {name: current, label: Current position, widget: string, required: false}
+              - {name: link, label: Website, widget: string, required: false}
+      - name: photos
+        label: Group photos
+        file: _data/photos.yml
+        media_folder: /images/grouppic
+        public_folder: ""
+        fields:
+          - name: items
+            label: Group photos
+            widget: list
+            required: false
+            fields:
+              - {name: name, label: Photo, widget: image, choose_url: false}
+              - {name: description, label: Caption, widget: string, required: false}
+
+  - name: pages
+    label: Other pages
+    files:
+      - name: positions
+        label: Join Us
+        file: _pages/positions.md
+        fields: *page_fields
+      - name: research
+        label: Research
+        file: _pages/research.md
+        fields: *page_fields
+      - name: gallery
+        label: Gallery
+        file: _data/gallery.yml
+        media_folder: /images/gallerypic
+        public_folder: ""
+        fields:
+          - name: items
+            label: Photos
+            widget: list
+            collapsed: true
+            summary: "{{fields.image}}"
+            fields:
+              - {name: image, label: Photo, widget: image, choose_url: false}
+              - {name: alt, label: Image description, widget: string, required: false}

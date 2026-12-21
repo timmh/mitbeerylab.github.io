@@ -1,26 +1,4 @@
-# Synced from the public BeeryLab project Google Form via
-# `python3 scripts/update_projects_from_google_form.py`.
-#
-# - title: Project Title
-#   image: https://... (public image URL or local filename)
-#   description: Couple sentences about the project.
-#   publication_date: YYYY-MM-DD
-#   year: YYYY
-#   links:
-#     - label: "Website"
-#       url: url
-#     - label: "Demo"
-#       url: url
-#   themes:
-#     - Computer Vision
-#     - Datasets & Benchmarks
-#     - Biodiversity Monitoring
-#     - Scientific Workflows
-#     - Environmental Sensing
-#     - Multimodal Modeling
-#     - Interpretable & Reliable AI
-#     - Data-Limited Learning
-
+items:
 - title: MoveBench
   description: Understanding and predicting wildlife movement is critical for ecology and conservation. Advancements in animal tracking technologies like GPS have allowed scientists to track and record wildlife movement at unprecedented scales and resolutions and for an increasingly diverse array of species. The ability to predict how future animal movement might respond to various environmental changes could revolutionize conservation decision making, yet we currently do not have methods for robustly forecasting animal movement. There is growing interest in predictive methods that could do so, but no established datasets or evaluation protocols for developing and evaluating forecasting methods. We introduce MoveBench, the first large-scale benchmark dataset for probabilistic wildlife movement forecasting, containing 2.6M GPS locations from 800 individuals across 110 species in 127 countries, paired with 160 environmental variables to be used alongside location data for predicting movement.
     The benchmark provides a public testbed for developing and testing movement methods, enabling standardized evaluation and providing a foundation for methodological advances.
@@ -28,8 +6,7 @@
   - Datasets & Benchmarks
   - Biodiversity Monitoring
   publication_date: '2026-12-08'
-  year: 2026
-  image: https://drive.google.com/thumbnail?id=1tinRGpH96VpaEE1fHFmc8RihO0SdHsY_&sz=w400
+  image: images/uploads/project-movebench.png
   links:
   - label: Website
     url: https://data.csail.mit.edu/movebench/
@@ -48,8 +25,7 @@
   - Scientific Workflows
   - Data-Limited Learning
   publication_date: '2026-12-01'
-  year: 2026
-  image: https://drive.google.com/thumbnail?id=1FrgbMRB-Z5-77zNJiQEAGlTK0SMpfv8D&sz=w400
+  image: images/uploads/project-acorn.jpg
   links:
   - label: Website
     url: https://timm.haucke.xyz/publications/acorn/
@@ -63,8 +39,7 @@
   themes:
   - Scientific Workflows
   publication_date: '2026-09-23'
-  year: 2026
-  image: https://drive.google.com/thumbnail?id=1tOLE7p1rUV_TwoDHZ1AMMTYtqAEMzuq8&sz=w400
+  image: images/uploads/project-scrub-data.jpg
   links:
   - label: Code
     url: https://github.com/justinkay/scrubdata
@@ -76,7 +51,6 @@
   - Computer Vision
   - Biodiversity Monitoring
   publication_date: '2026-08-19'
-  year: 2026
   links:
   - label: Code
     url: https://github.com/tidalove/molmo2fish
@@ -89,8 +63,7 @@
   themes:
   - Computer Vision
   publication_date: '2026-06-03'
-  year: 2026
-  image: https://drive.google.com/thumbnail?id=1DlNF37FZofqhkIDdnfMGVzsiV1jacRFH&sz=w400
+  image: images/uploads/project-id-sim.jpg
   links:
   - label: Website
     url: https://juliachae.github.io/id_sim/
@@ -106,8 +79,7 @@
   - Computer Vision
   - Environmental Sensing
   publication_date: '2026-04-24'
-  year: 2026
-  image: https://drive.google.com/thumbnail?id=1p6ufSyGxEv6YJOmEbtOUfb3HMcRC98tv&sz=w400
+  image: images/uploads/project-seeing-through-the-prism.png
   links:
   - label: Website
     url: https://prismrestore.github.io/
@@ -125,8 +97,7 @@
   - Biodiversity Monitoring
   - Multimodal Modeling
   publication_date: '2026-02-17'
-  year: 2026
-  image: https://drive.google.com/thumbnail?id=1DaRlwxaDBwou1S5GGHCL19jMBi2qH47q&sz=w400
+  image: images/uploads/project-deep-occupancy.png
   links:
   - label: Code
     url: https://github.com/timmh/mmocc
@@ -137,8 +108,7 @@
   themes:
   - Scientific Workflows
   publication_date: '2026-01-01'
-  year: 2026
-  image: https://drive.google.com/thumbnail?id=1xQUXWxdMglqEKtvyxRw0hVOUvhQTtPkL&sz=w400
+  image: images/uploads/project-inquire.png
   links:
   - label: Code
     url: https://github.com/Beery-Lab/INQUIRE-Search/tree/main
@@ -154,8 +124,7 @@
   - Interpretable & Reliable AI
   - Data-Limited Learning
   publication_date: '2025-10-20'
-  year: 2025
-  image: https://drive.google.com/thumbnail?id=1upIQdbinJreLHP0a3Gi7-MdC_UxKJqJU&sz=w400
+  image: images/uploads/project-consensus-driven-active-model-selection.png
   links:
   - label: Demo
     url: https://huggingface.co/spaces/justinkay/coda
@@ -174,8 +143,7 @@
   - Interpretable & Reliable AI
   - Data-Limited Learning
   publication_date: '2025-03-24'
-  year: 2025
-  image: https://drive.google.com/thumbnail?id=1u3sWQtZQJddFkjRWYjXH82mbTObOml2T&sz=w400
+  image: images/uploads/project-align-and-distill.jpg
   links:
   - label: Website
     url: https://aldi-daod.github.io/
@@ -192,7 +160,6 @@
   - Computer Vision
   - Biodiversity Monitoring
   publication_date: '2025-02-07'
-  year: 2025
   links:
   - label: Paper
     url: https://arxiv.org/abs/2502.05129v1
@@ -204,8 +171,7 @@
   - Datasets & Benchmarks
   - Data-Limited Learning
   publication_date: '2024-12-20'
-  year: 2024
-  image: https://drive.google.com/thumbnail?id=13ufOCOTNqAutIQGFgTJGRLOkfrpVeUW3&sz=w400
+  image: images/uploads/project-personalized-representation-from-personalized-generation.jpg
   links:
   - label: Website
     url: https://personalized-rep.github.io
@@ -223,8 +189,7 @@
   - Biodiversity Monitoring
   - Multimodal Modeling
   publication_date: '2024-12-15'
-  year: 2024
-  image: https://drive.google.com/thumbnail?id=1D0Z--TieTF8lUJGs8AAZ5G0pxvOE_aLK&sz=w400
+  image: images/uploads/project-inquire.png
   links:
   - label: Website
     url: https://inquire-benchmark.github.io/

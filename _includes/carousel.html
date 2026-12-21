@@ -3,8 +3,7 @@
 <div markdown="0" id="carousel" class="carousel slide" data-ride="carousel" data-interval="4000" data-pause="hover">
   <!-- Indicators -->
   <ol class="carousel-indicators">
-    {% assign slides = site.data.carousel | slice: 0, 10 %}
-    {% comment %}Display up to 10 newest slides, already sorted by the updater{% endcomment %}
+    {% assign slides = site.data.carousel.items | sort: "date" | reverse | slice: 0, 10 %}
     {% for slide in slides %}
       <li data-target="#carousel" data-slide-to="{{ forloop.index0 }}" {% if forloop.first %}class="active"{% endif %}></li>
     {% endfor %}
@@ -15,19 +14,15 @@
     {% for slide in slides %}
       <div class="item {% if forloop.first %}active{% endif %}">
         <div class="slide-caption">
-          {% if slide.link %}<a href="{{ slide.link }}" target="_blank" style="text-decoration:none; color:inherit;">{% endif %}
-            <p class="slide-title">{{ slide.title }}</p>
-            <p class="slide-desc">{{ slide.description }}</p>
-          {% if slide.link %}</a>{% endif %}
+          {% if slide.link and slide.link != "" %}<a href="{{ slide.link | escape }}" target="_blank" style="text-decoration:none; color:inherit;">{% endif %}
+            <p class="slide-title">{{ slide.title | escape }}</p>
+            <p class="slide-desc">{{ slide.description | escape }}</p>
+          {% if slide.link and slide.link != "" %}</a>{% endif %}
         </div>
         <div class="image-container">
-          {% assign slide_image = slide.image %}
-          {% unless slide.image contains '://' %}
-            {% assign slide_image = site.baseurl | append: slide.image %}
-          {% endunless %}
-          {% if slide.link %}<a href="{{ slide.link }}" target="_blank" style="display:block;">{% endif %}
-            <img src="{{ slide_image }}" alt="Slide {{ forloop.index }}: {{ slide.title }}" />
-          {% if slide.link %}</a>{% endif %}
+          {% if slide.link and slide.link != "" %}<a href="{{ slide.link | escape }}" target="_blank" style="display:block;">{% endif %}
+            <img src="{{ slide.image | relative_url | escape }}" alt="Slide {{ forloop.index }}: {{ slide.title | escape }}" />
+          {% if slide.link and slide.link != "" %}</a>{% endif %}
         </div>
       </div>
     {% endfor %}

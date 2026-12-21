@@ -30,23 +30,20 @@ permalink: /publications
 <!-- START OF PAGE -->
 # Publications
 
-Comprehensive list from Semantic Scholar (Last updated {{ site.data.publications_meta.updated }}.
-See <a href="https://scholar.google.com/citations?user=Hbr4c10AAAAJ&view_op=list_works&sortby=pubdate">Google Scholar</a> for most up-to-date publications). More information on BeeryLab led projects can be found on the [Projects page]({{ site.url }}{{ site.baseurl }}/projects).
+See [Google Scholar]({{ site.data.pi.google_scholar }}&view_op=list_works&sortby=pubdate) for the full list and [Projects]({{ site.baseurl }}/projects) for details on work led by the lab.
 
 ---
 
 <!-- Display all publications -->
-{% for pub in site.data.publications %}
+{% assign papers = site.publications | sort: "year" | reverse %}
+{% for pub in papers %}
+{% if pub.hide %}{% continue %}{% endif %}
 <!-- Citations -->
 <div class="publication-item">
-  <p class="hanging-indent">
-    {% if pub.url %} [{{ pub.title }}]({{ pub.url }}). {% else %} {{ pub.title }}. {% endif %}{{ pub.authors }}. *{{ pub.journal }}*{% if pub.volume %} {{ pub.volume }}{% if pub.issue %}({{ pub.issue }}){% endif %},{% endif %}{% if pub.pages %} {{ pub.pages }}{% endif %}. ({{ pub.year }})
-    {% if pub.doi %} DOI: {{ pub.doi }} {% elsif pub.preprint %} *preprint: {{ pub.preprint }}*{% endif %}
-  </p>
-  <!-- Buttons and tags -->
-  {% if pub.preprint_url %}
+  {% include citation.html %}
+  {% if pub.preprint_url and pub.preprint_url != "" %}
   <p style="margin-left: 20px; margin-top: -11px">
-    {% if pub.preprint_url %}<a href="{{ pub.preprint_url }}" class="btn btn-xs btn-primary">Preprint</a>{% endif %}
+    <a href="{{ pub.preprint_url | escape }}" class="btn btn-xs btn-primary">Preprint</a>
   </p>
   {% endif %}
 </div>

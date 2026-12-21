@@ -1,0 +1,11 @@
+<p class="hanging-indent" markdown="0">
+  {% assign last_char = pub.title | slice: -1 %}
+  {% if pub.paper_url and pub.paper_url != "" %}<a href="{{ pub.paper_url | escape }}">{{ pub.title | escape }}</a>{% else %}{{ pub.title | escape }}{% endif %}{% unless ".?!" contains last_char %}.{% endunless %}
+  {% assign last_char = pub.authors | slice: -1 %}
+  {{ pub.authors | escape }}{% unless last_char == "." %}.{% endunless %}
+  {% if pub.journal and pub.journal != "" %}
+    <em>{{ pub.journal | escape }}</em>{% if pub.volume and pub.volume != "" %} {{ pub.volume | escape }}{% if pub.issue and pub.issue != "" %}({{ pub.issue | escape }}){% endif %}{% endif %}{% if pub.pages and pub.pages != "" %}, {{ pub.pages | escape }}{% endif %}.
+  {% endif %}
+  ({{ pub.year }})
+  {% if pub.doi and pub.doi != "" %} DOI: {{ pub.doi | escape }} {% elsif pub.preprint and pub.preprint != "" %} <em>preprint: {{ pub.preprint | escape }}</em>{% endif %}
+</p>

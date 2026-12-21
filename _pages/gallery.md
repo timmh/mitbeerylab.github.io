@@ -47,10 +47,10 @@ permalink: /gallery
 
 <hr>
 
-{% if site.data.gallery and site.data.gallery.size > 0 %}
+{% if site.data.gallery.items and site.data.gallery.items.size > 0 %}
 <div class="gallery-grid">
-  {% for photo in site.data.gallery %}
-  {% capture src %}{{ site.url }}{{ site.baseurl }}/images/gallerypic/{{ photo.image }}{% endcapture %}
+  {% for photo in site.data.gallery.items %}
+  {% capture src %}{{ site.baseurl }}/images/gallerypic/{{ photo.image }}{% endcapture %}
   <div class="gallery-item col-xs-12 col-sm-6 col-md-4">
     <a class="gallery-thumb" href="{{ src }}">
       <img src="{{ src }}" alt="{{ photo.alt | default: 'BeeryLab team photo' | escape }}" loading="lazy">

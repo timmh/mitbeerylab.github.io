@@ -51,23 +51,25 @@ permalink: /talksteaching
 <span class="badge badge-pill badge-pill-custom filter-button" data-filter="teaching" style="background-color: #2a9d8f;">Teaching &amp; Community Building</span>
 </p>
 
-<p><em>{{ site.data.outreach.counts.total }} activities listed.</em></p>
+<p><em>{{ site.data.outreach.items.size }} activities listed.</em></p>
 
 <hr>
 
-{% for item in site.data.outreach.items %}
+{% assign activities = site.data.outreach.items | sort: "publish_date" | reverse %}
+{% for item in activities %}
 <div class="outreach-item well" data-type="{{ item.type }}">
   <div class="outreach-item-header">
     {% if item.type == "talk" %}
-    <span class="badge badge-pill badge-pill-custom" style="background-color: #457b9d;">{{ item.type_label }}</span>
+    <span class="badge badge-pill badge-pill-custom" style="background-color: #457b9d;">Talk</span>
+    <span class="outreach-date">{{ item.publish_date | date: "%d %b %Y" }}</span>
     {% else %}
-    <span class="badge badge-pill badge-pill-custom" style="background-color: #2a9d8f;">{{ item.type_label }}</span>
+    <span class="badge badge-pill badge-pill-custom" style="background-color: #2a9d8f;">Teaching &amp; Community Building</span>
+    <span class="outreach-date">{{ item.publish_date | date: "%b %Y" }}</span>
     {% endif %}
-    <span class="outreach-date">{{ item.publish_date_display }}</span>
   </div>
-  <h4>{% if item.external %}<a href="{{ item.external }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h4>
-  {% if item.speaker %}<p class="outreach-meta"><strong>{{ item.speaker_label | default: "Speaker" }}:</strong> {{ item.speaker }}</p>{% endif %}
-  {% if item.host %}<p class="outreach-meta"><strong>{{ item.host_label | default: "Host" }}:</strong> {{ item.host }}</p>{% endif %}
+  <h4>{% if item.external and item.external != "" %}<a href="{{ item.external | escape }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}</h4>
+  {% if item.speaker and item.speaker != "" %}<p class="outreach-meta"><strong>{% if item.type == "talk" %}Speaker{% else %}Instructor(s){% endif %}:</strong> {{ item.speaker | escape }}</p>{% endif %}
+  {% if item.host and item.host != "" %}<p class="outreach-meta"><strong>{% if item.type == "talk" %}Host{% else %}Institution{% endif %}:</strong> {{ item.host | escape }}</p>{% endif %}
 </div>
 {% endfor %}
 

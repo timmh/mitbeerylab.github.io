@@ -1,11 +1,4 @@
-# Lab gallery photos, shown on /gallery in the order listed here.
-#
-# To add a photo: put the full-size original in _gallery_originals/, run
-# scripts/optimize_gallery_images.sh, then list the generated .jpg below.
-#
-# - image: lab_retreat_2026.jpg      # filename in images/gallerypic/
-#   alt: Lab members hiking          # optional description for screen readers
-
+items:
 - image: group.jpg
 - image: office_rupa_jon.jpg
 - image: postdoc_office.jpg

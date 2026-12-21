@@ -40,12 +40,11 @@ permalink: /publications_themes
 <!-- START OF PAGE -->
 # Publications
 
-(Last updated {{ site.data.publications_meta.updated }}.
-See <a href="https://scholar.google.com/citations?user=Hbr4c10AAAAJ&view_op=list_works&sortby=pubdate">Google Scholar</a> for most up-to-date publications)
+See [Google Scholar]({{ site.data.pi.google_scholar }}&view_op=list_works&sortby=pubdate) for the full list and [Projects]({{ site.baseurl }}/projects) for details on work led by the lab.
 
 <!-- Display all possible research themes as filter buttons -->
 <p>
-  {% assign themes = site.data.research_themes %}
+  {% assign themes = site.data.research_themes.items %}
   {% assign theme_aliases = site.data.research_theme_aliases %}
   **Research Themes:** (select to filter)
   {% for theme in themes %}<span class="badge badge-pill badge-pill-custom filter-button" data-theme="{{ theme.name }}" data-color="{{ theme.color }}" data-darker-color="{{ theme.darker_color }}" style="background-color: {{ theme.color }}">{{ theme.name }}</span>
@@ -55,13 +54,12 @@ See <a href="https://scholar.google.com/citations?user=Hbr4c10AAAAJ&view_op=list
 ---
 
 <!-- Display all publications -->
-{% assign themes = site.data.research_themes %}
+{% assign themes = site.data.research_themes.items %}
 {% assign theme_aliases = site.data.research_theme_aliases %}
-{% for pub in site.data.publications %}
+{% assign papers = site.publications | sort: "year" | reverse %}
+{% for pub in papers %}
+{% if pub.hide %}{% continue %}{% endif %}
 {% assign display_themes = pub.themes %}
-{% if display_themes == nil or display_themes == empty %}
-  {% assign display_themes = pub.suggested_themes %}
-{% endif %}
 {% assign normalized_theme_csv = "" %}
 {% assign normalized_theme_tokens = "|" %}
 {% for theme in display_themes %}
@@ -77,15 +75,10 @@ See <a href="https://scholar.google.com/citations?user=Hbr4c10AAAAJ&view_op=list
 {% endfor %}
 <!-- Citations -->
 <div class="publication-item" data-themes="{{ normalized_theme_csv }}">
-  <p class="hanging-indent">
-    {{ pub.authors }}.
-    {% if pub.url %} [{{ pub.title }}]({{ pub.url }}). {% else %} {{pub.title}}. {% endif %}*{{ pub.journal }}*{% if pub.volume %} {{ pub.volume }}{% if pub.issue %}({{ pub.issue }}){% endif %},{% endif %}{% if pub.pages %} {{ pub.pages }}{% endif %}. ({{ pub.year }})
-    {% if pub.doi %} DOI: {{ pub.doi }} {% elsif pub.preprint %} *preprint: {{ pub.preprint }}*{% endif %}
-  </p>
-  <!-- Buttons and tags -->
+  {% include citation.html %}
   {% if pub.preprint_url or normalized_theme_csv != "" %}
   <p style="margin-left: 20px; margin-top: -11px">
-    {% if pub.preprint_url %}<a href="{{ pub.preprint_url }}" class="btn btn-xs btn-primary">Preprint</a>{% endif %}{% if normalized_theme_csv != "" %}{% assign rendered_theme_tokens = "|" %}{% for theme in display_themes %}{% assign normalized_theme = theme_aliases[theme] | default: theme %}{% assign theme_data = themes | where: "name", normalized_theme | first %}{% assign theme_token = "|" | append: normalized_theme | append: "|" %}{% if theme_data %}{% unless rendered_theme_tokens contains theme_token %} <span class="badge badge-pill badge-pill-custom" style="background-color: {{ theme_data.color }}">{{ normalized_theme }}</span>{% assign rendered_theme_tokens = rendered_theme_tokens | append: normalized_theme | append: "|" %}{% endunless %}{% endif %}{% endfor %}
+    {% if pub.preprint_url and pub.preprint_url != "" %}<a href="{{ pub.preprint_url | escape }}" class="btn btn-xs btn-primary">Preprint</a>{% endif %}{% if normalized_theme_csv != "" %}{% assign rendered_theme_tokens = "|" %}{% for theme in display_themes %}{% assign normalized_theme = theme_aliases[theme] | default: theme %}{% assign theme_data = themes | where: "name", normalized_theme | first %}{% assign theme_token = "|" | append: normalized_theme | append: "|" %}{% if theme_data %}{% unless rendered_theme_tokens contains theme_token %} <span class="badge badge-pill badge-pill-custom" style="background-color: {{ theme_data.color }}">{{ normalized_theme }}</span>{% assign rendered_theme_tokens = rendered_theme_tokens | append: normalized_theme | append: "|" %}{% endunless %}{% endif %}{% endfor %}
     {% endif %}
   </p>
   {% endif %}

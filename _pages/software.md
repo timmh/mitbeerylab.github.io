@@ -42,7 +42,7 @@ permalink: /projects
 
 Led by students and postdocs in the group with summaries and links to code, data, demos, and papers.
 <p>
-  {% assign themes = site.data.research_themes %}
+  {% assign themes = site.data.research_themes.items %}
   {% assign theme_aliases = site.data.research_theme_aliases %}
   **Research Themes:** (select to filter)
   {% for theme in themes %}<span class="badge badge-pill badge-pill-custom filter-button" data-theme="{{ theme.name }}" data-color="{{ theme.color }}" data-darker-color="{{ theme.darker_color }}" style="background-color: {{ theme.color }}">{{ theme.name }}</span>{% endfor %}
@@ -50,7 +50,8 @@ Led by students and postdocs in the group with summaries and links to code, data
 ---
 
 {% assign number_printed = 0 %}
-{% for tool in site.data.software %}
+{% assign projects = site.data.software.items | sort: "publication_date" | reverse %}
+{% for tool in projects %}
 {% assign normalized_theme_csv = "" %}
 {% assign normalized_theme_tokens = "|" %}
 {% for theme in tool.themes %}
@@ -73,10 +74,12 @@ Led by students and postdocs in the group with summaries and links to code, data
 
 <div class="software-item col-sm-6 clearfix {% if tool.deprecated %}deprecated{% endif %}" data-themes="{{ normalized_theme_csv }}">
  <div class="well">
-  {% if tool.image %}{% if tool.image contains '://' %}<img src="{{ tool.image }}" class="software-img" style="float:left;" />{% else %}<img src="{{ site.url }}{{ site.baseurl }}/images/logopic/{{ tool.image }}" class="software-img" style="float:left;" />{% endif %}{% endif %}
-  <pubtit>{{ tool.title }}</pubtit>{% if tool.year %}<span class="project-year">({{ tool.year }})</span>{% endif %}
+  {% if tool.image and tool.image != "" %}<img src="{{ tool.image | relative_url | escape }}" alt="" class="software-img" style="float:left;" />{% endif %}
+  <pubtit>{{ tool.title }}</pubtit><span class="project-year">({{ tool.publication_date | date: "%Y" }})</span>
   <div style="clear: both;"></div>
-  {% if tool.links -%}{% for l in tool.links -%}<strong>{{ l.label }}:</strong> <a href="{{ l.url }}">{{ l.url }}</a><br/>{%- endfor -%}{% elsif tool.link -%}<a href="{{ tool.link.url }}">{{ tool.link.url }}</a>{%- endif %}
+  {% for link in tool.links %}
+  <strong>{{ link.label | escape }}:</strong> <a href="{{ link.url | escape }}">{{ link.url | escape }}</a><br/>
+  {% endfor %}
   <hr>
   <details class="software-description" markdown="0">
     <summary class="software-description-toggle">
@@ -85,9 +88,7 @@ Led by students and postdocs in the group with summaries and links to code, data
     </summary>
     <p class="software-description-body">{{ tool.description }}</p>
   </details>
-  <p><em>{{ tool.authors }}</em></p>
-  <p class="text-danger"><strong> {{ tool.news1 }}</strong></p>
-  <p> {{ tool.news2 }}</p>
+  {% if tool.authors and tool.authors != "" %}<p><em>{{ tool.authors | escape }}</em></p>{% endif %}
   {% if normalized_theme_csv != "" %}{% assign rendered_theme_tokens = "|" %}{% for theme in tool.themes %}{% assign normalized_theme = theme_aliases[theme] | default: theme %}{% assign theme_data = themes | where: "name", normalized_theme | first %}{% assign theme_token = "|" | append: normalized_theme | append: "|" %}{% if theme_data %}{% unless rendered_theme_tokens contains theme_token %}<span class="badge badge-pill badge-pill-custom" style="background-color: {{ theme_data.color }}">{{ normalized_theme }}</span>{% assign rendered_theme_tokens = rendered_theme_tokens | append: normalized_theme | append: "|" %}{% endunless %}{% endif %}{% endfor %}
   {% endif %}
  </div>

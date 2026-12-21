@@ -8,6 +8,6 @@ permalink: /news
 
 # News
 
-{% for article in site.data.news %}
-<p><b>{{ article.date }}</b> <br> {% if article.link %}<a href="{{ article.link }}">{{ article.headline }}</a>{% else %}{{ article.headline }}{% endif %}</p>
+{% for article in site.data.news.items %}
+<p><b>{{ article.date }}</b> <br> {% if article.link and article.link != "" %}<a href="{{ article.link | escape }}">{{ article.headline }}</a>{% else %}{{ article.headline }}{% endif %}</p>
 {% endfor %}

@@ -7,8 +7,8 @@ on:
     branches: ["main"]
   workflow_run:
     workflows:
-      - "Update Publications from Semantic Scholar"
-      - "Update Projects from Google Form"
+      - "Import publications from Google Scholar"
+    branches: [main]
     types: [completed]
 
   # Allows you to run this workflow manually from the Actions tab
@@ -36,8 +36,6 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Build outreach data
-        run: python3 scripts/build_outreach_data.py
       - name: Build with Jekyll
         uses: actions/jekyll-build-pages@v1
         with:
