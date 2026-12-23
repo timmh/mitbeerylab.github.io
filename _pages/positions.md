@@ -1,9 +1,6 @@
 ---
 title: "BeeryLab • Join Us"
-layout: textlay
 excerpt: "Join Us"
-sitemap: false
-permalink: /join-us
 ---
 
 # Join the AI for Conservation Community

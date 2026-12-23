@@ -1,0 +1,59 @@
+---
+import { mdiWeb, mdiTwitter, mdiLinkedin, mdiGithub, mdiSchool, mdiYoutube, mdiInstagram } from '@mdi/js';
+import type { Profile } from '../lib/data';
+import { sitePath } from '../lib/paths';
+
+interface Props {
+  member: Profile;
+  stacked: boolean;
+}
+const { member, stacked } = Astro.props;
+const links = [
+  [member.website, 'Website', mdiWeb],
+  [member.twitter, 'Twitter', mdiTwitter],
+  [member.linkedin, 'LinkedIn', mdiLinkedin],
+  [member.github, 'GitHub', mdiGithub],
+  [member.google_scholar, 'Google Scholar', mdiSchool],
+  [member.youtube, 'YouTube', mdiYoutube],
+  [member.instagram, 'Instagram', mdiInstagram],
+];
+---
+<article class:list={['profile', { row: stacked, stacked }]}>
+  <div class:list={{ 'col-sm-2': stacked }}>
+    <div class="image-cropper">
+      <img class="person-pic" src={sitePath(`images/teampic/${member.photo}`)} alt={`${member.name} photo`} />
+    </div>
+  </div>
+  <div class:list={['bio', { 'col-sm-10': stacked }]}>
+    <h4><b>{member.name}</b> <i>{member.info}</i></h4>
+    <p>{member.description}</p>
+    <div class="links">
+      {links.map(([url, label, icon]) => url && (
+        <a href={url} aria-label={`${member.name} — ${label}`}>
+          <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor">
+            <path d={icon} />
+          </svg>
+        </a>
+      ))}
+    </div>
+  </div>
+</article>
+<style>
+  .profile { text-align: center; padding-inline: 26px; }
+  .bio { display: flex; flex-direction: column; }
+  .links { display: flex; justify-content: center; gap: 8px; }
+  .profile:not(.stacked) h4 i { display: block; margin-top: 10px; font-size: 1.5rem; }
+  .profile:not(.stacked) p { order: 1; }
+  .profile.stacked { text-align: left; padding: 15px 0; margin-bottom: 10px; }
+  .stacked h4 { margin-top: 0; }
+  .stacked h4 i { font-size: 0.8em; color: #888; }
+  .stacked p { margin: 1px 0; }
+  .stacked .links { justify-content: flex-start; }
+  .image-cropper {
+    width: min(100%, 170px);
+    aspect-ratio: 1;
+    border: 5px solid transparent;
+    margin: 0 auto;
+  }
+  .person-pic { height: 100%; width: 100%; margin: 0; object-fit: cover; border-radius: 50%; }
+</style>

@@ -1,6 +1,6 @@
 # BeeryLab website
 
-[GitHub Pages](https://timm.haucke.xyz/mitbeerylab.github.io/) serves the Jekyll site. The [Decap editor](https://helpful-faun-a6b88b.netlify.app/) runs on Netlify. The site's [admin link](https://timm.haucke.xyz/mitbeerylab.github.io/admin/) sends editors there before login.
+[GitHub Pages](https://timm.haucke.xyz/mitbeerylab.github.io/) serves the static site built with [Astro](https://astro.build/). The [Decap editor](https://helpful-faun-a6b88b.netlify.app/) runs on Netlify. The site's [admin link](https://timm.haucke.xyz/mitbeerylab.github.io/admin/) sends editors there before login.
 
 ## Editor access
 
@@ -13,29 +13,45 @@ Use **Login with GitHub**. Manage editors through [GitHub repository access](htt
 3. Verify the [editor](https://helpful-faun-a6b88b.netlify.app/) and [configuration](https://helpful-faun-a6b88b.netlify.app/config.yml) load before publishing the GitHub Pages redirect. In GitHub **Settings → Pages**, keep **GitHub Actions** as the source and leave the repository custom domain unset.
 4. Test the site's admin link with a GitHub collaborator. Publish a small edit and check the commit on `main` and the Pages deployment.
 
-If the Netlify hostname changes, update the editor URL in `admin/index.html` and `backend.site_domain` in `admin/config.yml`. If the public site moves, update `url` and `baseurl` in `_config.yml` and `site_url` in `admin/config.yml`.
+If the Netlify hostname changes, update the editor URL in `admin/index.html` and `backend.site_domain` in `admin/config.yml`. If the public site moves, update `site` and `base` in `astro.config.mjs` and `site_url` in `admin/config.yml`.
 
-## Edit locally
+## Run locally
 
-Run these in separate terminals from the repository root with Jekyll 3.10 and Node.js 20 or newer.
+Use Node.js 24 (see `.nvmrc`) and npm. From the repository root, run
 
 ```sh
-jekyll serve --destination /tmp/beerylab-site
+npm ci
+npm run dev
 ```
+
+Open the [local site](http://localhost:4321/mitbeerylab.github.io/). For local editing, run the Decap proxy in a second terminal from the same directory.
 
 ```sh
 npx decap-server
 ```
 
-Open the [local editor](http://localhost:4000/mitbeerylab.github.io/admin/). The local proxy's **Login** button enables file editing in your checkout. If you see **Login with GitHub**, check that the proxy is running and reload the page before editing. Keep the local proxy on loopback.
+Open the [local editor](http://localhost:4321/mitbeerylab.github.io/admin/). The local proxy's **Login** button enables file editing in your checkout. If you see **Login with GitHub**, check that the proxy is running and reload the page before editing. Keep the local proxy on loopback.
+
+## Build and deploy
+
+```sh
+npm run check
+npm run build
+npm test
+npm run preview
+```
+
+The tests check the generated files in `dist/`. Preview serves those files at the same base path as the development server. The **Deploy Astro to GitHub Pages** workflow runs the checks and publishes `dist/` after a push to `main`, a successful publication import, or a manual run. Netlify continues to serve only the editor from `admin/`.
+
+Astro routes are in `src/pages/`. Shared layouts, components and styles are in `src/`. The Bootstrap theme is in `_sass/`. Astro copies `public/` directly into the build, so an image stored in `public/images/uploads/` has the site-relative URL `images/uploads/…`. Use `./join-us` for a local link in Markdown. Astro adds the site's base path to those links and media URLs.
 
 ## Edit content
 
 - **Home and news** controls the welcome text, the ten newest slides by date and the four most recent stories by list order.
 - **Projects and themes** controls projects, links and theme colors. Project years come from the publication date. Slides and projects are independent.
-- **Talks and teaching** stores activities in `_data/outreach.json`. Jekyll sorts dates, counts entries and labels speakers and instructors at build time.
-- **People** controls profiles, group photos and alumni. **Other pages** includes Join Us, Research and the gallery. Preserve Liquid expressions in Markdown page text.
-- **Publications** stores each citation in its own Markdown file under `_publications/`. Fields such as title, authors, venue, year, URL, DOI, preprint and themes can be changed independently. Use **Hide from the site** to suppress a paper permanently. Deleting a file makes the paper eligible for import again.
+- **Talks and teaching** stores activities in `_data/outreach.json`. Astro sorts dates, counts entries and labels speakers and instructors at build time.
+- **People** controls profiles, group photos and alumni. **Other pages** includes Join Us, Research and the gallery. The Markdown pages in `_pages/` contain the title, description and body.
+- **Publications** stores each citation in its own Markdown file under `_publications/`. Astro reads this folder as a content collection. Fields such as title, authors, venue, year, URL, DOI, preprint and themes can be changed independently. Use **Hide from the site** to suppress a paper permanently. Deleting a file makes the paper eligible for import again.
 
 ## Google Scholar
 

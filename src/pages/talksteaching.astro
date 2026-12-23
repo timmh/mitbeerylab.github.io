@@ -1,0 +1,61 @@
+---
+import Site from '../layouts/Site.astro';
+import { activities } from '../lib/data';
+
+const month = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
+
+function formatDate(isoDate: string, talk: boolean) {
+  const [year, , day] = isoDate.split('-');
+  return `${talk ? day + ' ' : ''}${month.format(new Date(isoDate))} ${year}`;
+}
+---
+<Site title="BeeryLab • Talks and Teaching" excerpt="Talks and Teaching.">
+  <h1>Talks and Teaching</h1>
+  <p>We share our work through invited talks, courses, workshops, and community-centered teaching.</p>
+  <p>
+    <strong>Browse:</strong>
+    <button type="button" class="badge filter-button talk" data-filter="talk" aria-pressed="false">Talks</button>
+    <button type="button" class="badge filter-button teaching" data-filter="teaching" aria-pressed="false">Teaching &amp; Community Building</button>
+  </p>
+  <p><em>{activities.length} activities listed.</em></p>
+  <hr />
+  {activities.map(item => {
+    const talk = item.type === 'talk';
+    const date = formatDate(item.publish_date, talk);
+    return (
+      <article class="outreach-item well" data-type={item.type}>
+        <div class="outreach-item-header">
+          <span class:list={['badge', item.type]}>{talk ? 'Talk' : 'Teaching & Community Building'}</span>
+          <time class="outreach-date" datetime={item.publish_date}>{date}</time>
+        </div>
+        <h4>{item.external ? <a href={item.external}>{item.title}</a> : item.title}</h4>
+        {item.speaker && <p><strong>{talk ? 'Speaker' : 'Instructor(s)'}:</strong> {item.speaker}</p>}
+        {item.host && <p><strong>{talk ? 'Host' : 'Institution'}:</strong> {item.host}</p>}
+      </article>
+    );
+  })}
+</Site>
+
+<style>
+  .badge { margin-right: 5px; border: none; border-radius: 10rem; padding: 0.18em 0.6em; font-size: 13px; }
+  .talk { background: #457b9d; }
+  .teaching { background: #2a9d8f; }
+  .talk[aria-pressed="true"] { background: #1f5f8b; }
+  .teaching[aria-pressed="true"] { background: #1f776c; }
+  .outreach-item { margin-bottom: 18px; }
+  .outreach-item h4 { margin-top: 0; margin-bottom: 10px; }
+  .outreach-item-header { margin-bottom: 8px; }
+  .outreach-item p { margin-bottom: 5px; color: #555; }
+  .outreach-date { color: #666; font-weight: 600; margin-left: 4px; }
+</style>
+<script>
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const items = document.querySelectorAll<HTMLElement>('.outreach-item');
+  filters.forEach(button => button.addEventListener('click', () => {
+    button.ariaPressed = String(button.ariaPressed !== 'true');
+    const active = filters.filter(filter => filter.ariaPressed === 'true');
+    items.forEach(item => {
+      item.hidden = !!active.length && !active.some(filter => filter.dataset.filter === item.dataset.type);
+    });
+  }));
+</script>

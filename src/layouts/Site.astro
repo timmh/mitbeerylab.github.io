@@ -1,0 +1,46 @@
+---
+import Header from '../components/Header.astro';
+import { sitePath } from '../lib/paths';
+import '../styles/main.scss';
+
+interface Props {
+  title: string;
+  excerpt: string;
+  id?: string | null;
+}
+
+const { title, excerpt, id = 'textid' } = Astro.props;
+const path = Astro.url.pathname.replace(/\/index\.html$/, '/');
+const canonical = new URL(path === sitePath('404.html') ? path : path.replace(/\.html$/, ''), Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={excerpt} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/x-icon" href={sitePath('favicon.ico')} />
+  </head>
+  <body>
+    <Header current={canonical.pathname} />
+    <main class="container-fluid">
+      <div class="row">
+        {id ? <div id={id} class="col-sm-12"><slot /></div> : <slot />}
+      </div>
+    </main>
+    <footer id="footer" class="panel-footer">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-sm-8">
+            <p>© {new Date().getUTCFullYear()} BeeryLab.</p>
+            Site made with <a href="https://astro.build/">Astro</a> and modified from the
+            <a href="https://github.com/coleygroup/coleygroup.github.io">Coley Group</a>.
+          </div>
+          <a href="https://accessibility.mit.edu">Accessibility</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

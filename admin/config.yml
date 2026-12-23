@@ -9,7 +9,7 @@ backend:
 
 local_backend: true
 site_url: https://timm.haucke.xyz/mitbeerylab.github.io
-media_folder: images/uploads
+media_folder: public/images/uploads
 public_folder: images/uploads
 editor:
   preview: false
@@ -186,7 +186,7 @@ collections:
       - name: pi
         label: Principal investigator
         file: _data/pi.yml
-        media_folder: /images/teampic
+        media_folder: /public/images/teampic
         public_folder: ""
         fields: &profile
           - {name: name, label: Name, widget: string}
@@ -208,14 +208,14 @@ collections:
       - name: postdocs
         label: Postdocs and research scientists
         file: _data/postdocs.yml
-        media_folder: /images/teampic
+        media_folder: /public/images/teampic
         public_folder: ""
         fields:
           - {name: items, label: Postdocs and research scientists, widget: list, summary: "{{fields.name}}", collapsed: true, fields: *profile}
       - name: grad_students
         label: Graduate students
         file: _data/grad_students.yml
-        media_folder: /images/teampic
+        media_folder: /public/images/teampic
         public_folder: ""
         fields:
           - {name: items, label: Graduate students, widget: list, summary: "{{fields.name}}", collapsed: true, fields: *profile}
@@ -252,7 +252,7 @@ collections:
       - name: photos
         label: Group photos
         file: _data/photos.yml
-        media_folder: /images/grouppic
+        media_folder: /public/images/grouppic
         public_folder: ""
         fields:
           - name: items
@@ -277,7 +277,7 @@ collections:
       - name: gallery
         label: Gallery
         file: _data/gallery.yml
-        media_folder: /images/gallerypic
+        media_folder: /public/images/gallerypic
         public_folder: ""
         fields:
           - name: items

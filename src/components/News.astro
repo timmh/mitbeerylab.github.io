@@ -1,0 +1,11 @@
+---
+import { news } from '../lib/data';
+
+interface Props { limit?: number }
+---
+{news.slice(0, Astro.props.limit).map(article => (
+  <p>
+    <b>{article.date}</b><br />
+    {article.link ? <a href={article.link}>{article.headline}</a> : article.headline}
+  </p>
+))}

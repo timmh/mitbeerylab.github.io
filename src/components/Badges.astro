@@ -1,0 +1,32 @@
+---
+import type { Theme } from '../lib/data';
+
+interface Props {
+  themes: Theme[];
+  controls?: boolean;
+}
+const { themes, controls } = Astro.props;
+const Tag = controls ? 'button' : 'span';
+---
+{themes.map(theme => (
+  <Tag
+    class:list={['badge', 'badge-pill-custom', { 'filter-button': controls }]}
+    type={controls ? 'button' : undefined}
+    aria-pressed={controls ? 'false' : undefined}
+    data-theme={controls ? theme.name : undefined}
+    style={{ '--color': theme.color, '--active-color': theme.darker_color }}
+  >{theme.name}</Tag>
+))}
+
+<style>
+  .badge-pill-custom {
+    margin-left: 5px;
+    border: none;
+    border-radius: 10rem;
+    padding: 0.18em 0.6em;
+    font-size: 13px;
+    background-color: var(--color);
+  }
+  .filter-button { margin-right: 5px; }
+  .filter-button[aria-pressed="true"] { background-color: var(--active-color); }
+</style>
