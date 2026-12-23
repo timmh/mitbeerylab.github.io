@@ -8,7 +8,7 @@ Use **Login with GitHub**. Manage editors through [GitHub repository access](htt
 
 ## Deploy the editor
 
-1. Connect the [Netlify project](https://app.netlify.com/projects/helpful-faun-a6b88b) to `timmh/mitbeerylab.github.io` with production branch `main`. Use the repository root as the base directory. `netlify.toml` publishes the static `admin/` directory at the Netlify domain root. For a manual deploy, upload the contents of `admin/` to this same project.
+1. Connect the [Netlify project](https://app.netlify.com/projects/helpful-faun-a6b88b) to `timmh/mitbeerylab.github.io` with production branch `main`. Use the repository root as the base directory. `netlify.toml` runs `npm run build:cms` and publishes `dist-cms/` at the Netlify domain root. For a manual deploy, run `npm ci` and `npm run build:cms`, then upload `dist-cms/` to this same project.
 2. Keep the existing [Netlify GitHub OAuth provider](https://docs.netlify.com/manage/security/secure-access-to-sites/oauth-provider-tokens/) with GitHub callback URL `https://api.netlify.com/auth/done`. Keep the client secret in Netlify. Sign in from the project's production hostname so the OAuth popup can return its result to Decap.
 3. Verify the [editor](https://helpful-faun-a6b88b.netlify.app/) and [configuration](https://helpful-faun-a6b88b.netlify.app/config.yml) load before publishing the GitHub Pages redirect. In GitHub **Settings → Pages**, keep **GitHub Actions** as the source and leave the repository custom domain unset.
 4. Test the site's admin link with a GitHub collaborator. Publish a small edit and check the commit on `main` and the Pages deployment.
@@ -41,9 +41,20 @@ npm test
 npm run preview
 ```
 
-The tests check the generated files in `dist/`. Preview serves those files at the same base path as the development server. The **Deploy Astro to GitHub Pages** workflow runs the checks and publishes `dist/` after a push to `main`, a successful publication import, or a manual run. Netlify continues to serve only the editor from `admin/`.
+The tests check the generated files in `dist/`. Preview serves those files at the same base path as the development server. The **Deploy Astro to GitHub Pages** workflow runs the checks and publishes `dist/` after a push to `main`, a successful publication import, or a manual run. Netlify only serves the editor and its preview assets.
 
 Astro routes are in `src/pages/`. Shared layouts, components and styles are in `src/`. The Bootstrap theme is in `_sass/`. Astro copies `public/` directly into the build, so an image stored in `public/images/uploads/` has the site-relative URL `images/uploads/…`. Use `./join-us` for a local link in Markdown. Astro adds the site's base path to those links and media URLs.
+
+## Live previews
+
+Open an entry and use the eye icon to toggle the preview pane. Edits appear as you type. The preview runs in your browser and uses Decap for uploaded images. Publishing is still a separate step.
+
+- The welcome page shows the carousel and recent news. The slide editor pauses autoplay so you can inspect a slide.
+- People previews focus on the group being edited. Publication previews show the current citation, its themes and a warning if the paper is hidden.
+- Project descriptions start expanded. The theme filters, activity filters and gallery work inside the preview.
+- The preview omits the site's navigation and footer. Markdown uses Marked with HTML sanitization in the browser, so formatting can differ slightly from Astro's Markdown output.
+
+`vite.cms.config.mjs` compiles the shared Astro components and styles for the editor. Decap registers one template per file or folder collection in `src/cms/`. The current entry comes from the live draft. Other content on the page comes from the editor's last build. Both `npm run dev` and `npm run build` prepare the preview bundle automatically. Restart the development server after changing preview code or shared components.
 
 ## Edit content
 

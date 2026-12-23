@@ -16,9 +16,27 @@
         if (location.hash.startsWith("#/")) editor.hash = location.hash;
         location.replace(editor.href);
       } else {
-        const cms = document.createElement("script");
-        cms.src = "https://cdn.jsdelivr.net/npm/decap-cms@3.20.0/dist/decap-cms.js";
-        document.body.appendChild(cms);
+        window.CMS_MANUAL_INIT = true;
+        function load(src) {
+          return new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = src;
+            script.onload = resolve;
+            script.onerror = reject;
+            document.body.appendChild(script);
+          });
+        }
+
+        Promise.all([
+          load("https://cdn.jsdelivr.net/npm/decap-cms@3.20.0/dist/decap-cms.js"),
+          load("./preview.js").catch(() => console.warn("Using Decap's default previews.")),
+        ]).then(() => {
+          try {
+            window.BeeryPreview?.register(window.CMS);
+          } finally {
+            window.CMS.init();
+          }
+        });
       }
     </script>
   </body>

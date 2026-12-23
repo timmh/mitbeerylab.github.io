@@ -1,7 +1,8 @@
 ---
-import { news } from '../lib/data';
+import { news as published } from '../lib/data';
 
-interface Props { limit?: number }
+interface Props { limit?: number; news?: typeof published }
+const { news = published } = Astro.props;
 ---
 {news.slice(0, Astro.props.limit).map(article => (
   <p>

@@ -2,7 +2,8 @@ import { z } from 'astro/zod';
 import { parse } from 'yaml';
 import outreach from '../../_data/outreach.json';
 
-const files = import.meta.glob<string>('/_data/*.yml', {
+// Only the public data used by these views belongs in the editor bundle.
+const files = import.meta.glob<string>('/_data/{alumni,carousel,gallery,grad_students,msvisit,news,photos,pi,postdocs,research_theme_aliases,research_themes,software,undergrads}.yml', {
   query: '?raw',
   import: 'default',
   eager: true,
@@ -38,8 +39,8 @@ export const postdocs = items('postdocs', profile);
 export const grads = items('grad_students', profile);
 const student = z.object({ name: z.string(), info: text });
 export const students = [
-  { title: 'Masters & Visiting Students', members: items('msvisit', student) },
-  { title: 'Undergraduates', members: items('undergrads', student) },
+  { id: 'msvisit', title: 'Masters & Visiting Students', members: items('msvisit', student) },
+  { id: 'undergrads', title: 'Undergraduates', members: items('undergrads', student) },
 ];
 export const alumni = items('alumni', z.object({
   name: z.string(), previous: z.string(), current: text, link: text,
@@ -52,7 +53,7 @@ export const news = items('news', z.object({
 }));
 export const slides = items('carousel', z.object({
   title: z.string(), description: z.string(), date: z.iso.date(), image: z.string(), link: text,
-})).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10);
+}));
 
 export const projects = items('software', z.object({
   title: z.string(),
@@ -63,7 +64,7 @@ export const projects = items('software', z.object({
   themes: z.array(z.string()).nullish(),
   links: z.array(z.object({ label: z.string(), url: z.string() })).nullish(),
   deprecated: z.boolean().nullish(),
-})).sort((a, b) => b.publication_date.localeCompare(a.publication_date));
+}));
 
 export const activities = z.array(z.object({
   title: z.string(),
@@ -72,7 +73,7 @@ export const activities = z.array(z.object({
   host: text,
   speaker: text,
   external: text,
-})).parse(outreach.items).sort((a, b) => b.publish_date.localeCompare(a.publish_date));
+})).parse(outreach.items);
 
 export const themes = items('research_themes', z.object({
   name: z.string(), color: z.string(), darker_color: z.string(),
@@ -80,8 +81,13 @@ export const themes = items('research_themes', z.object({
 export type Theme = typeof themes[number];
 
 const aliases = z.record(z.string(), z.string()).parse(read('research_theme_aliases'));
-export function resolveThemes(names?: string[] | null) {
+export function resolveThemes(names?: string[] | null, available = themes) {
   const unique = new Set(names?.map(name => aliases[name] ?? name));
-  return [...unique].map(name => themes.find(theme => theme.name === name))
+  return [...unique].map(name => available.find(theme => theme.name === name))
     .filter(theme => theme !== undefined);
+}
+
+// A new list item may have no date yet while the editor is typing.
+export function newestFirst<T>(items: T[], date: (item: T) => string) {
+  return [...items].sort((a, b) => (date(b) || '').localeCompare(date(a) || ''));
 }

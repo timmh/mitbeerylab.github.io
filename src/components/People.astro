@@ -1,23 +1,29 @@
 ---
 import Site from '../layouts/Site.astro';
 import Profile from './Profile.astro';
-import { alumni, grads, photos, pi, postdocs, students } from '../lib/data';
+import * as published from '../lib/data';
 import { sitePath } from '../lib/paths';
 
-interface Props { view?: 'stacked' | 'sections' | 'together' }
-const { view = 'stacked' } = Astro.props;
+type Roster = Pick<typeof published, 'pi' | 'postdocs' | 'grads' | 'photos' | 'students' | 'alumni'>;
+interface Props {
+  view?: 'stacked' | 'sections' | 'together';
+  roster?: Partial<Roster>;
+}
+const { view = 'stacked', roster = published } = Astro.props;
+const { pi, postdocs = [], grads = [], photos = [], students = [], alumni = [] } = roster;
+const investigators = pi ? [pi] : [];
 const stacked = view === 'stacked';
 const groups = view === 'sections' ? [
-  { title: 'Principal Investigator', members: [pi] },
+  { title: 'Principal Investigator', members: investigators },
   { title: 'Postdoctoral Associates & Fellows and Research Scientists', members: postdocs },
   { title: 'Graduate Students', members: grads },
-] : [{ title: '', members: [pi, ...postdocs, ...grads] }];
+] : [{ title: '', members: [...investigators, ...postdocs, ...grads] }];
 ---
 <Site title="BeeryLab • People" excerpt="BeeryLab: People" id="gridid">
   <h1>People</h1>
   {photos.map(photo => (
     <figure class="text-center">
-      <img class="group-pic" src={sitePath(`images/grouppic/${photo.name}`)} alt="Group photo" />
+      <img class="group-pic" src={photo.name ? sitePath(`images/grouppic/${photo.name}`) : undefined} alt="Group photo" />
       <i>{photo.description}</i>
     </figure>
   ))}
@@ -42,8 +48,7 @@ const groups = view === 'sections' ? [
       </ul>
     </>
   ))}
-  <hr />
-  <h2>Lab Alumni</h2>
+  {alumni.length > 0 && <><hr /><h2>Lab Alumni</h2></>}
   <ul class:list={{ 'list-unstyled': stacked }}>
     {alumni.map(member => (
       <li>
