@@ -1,0 +1,149 @@
+---
+import { slides } from '../lib/data';
+import { sitePath } from '../lib/paths';
+---
+{slides.length > 0 && (
+  <section id="carousel" class="carousel slide" aria-label="Featured research">
+    <ol class="carousel-indicators">
+      {slides.map((slide, i) => (
+        <li class:list={{ active: i === 0 }}>
+          <button type="button" aria-label={slide.title} aria-current={i === 0} />
+        </li>
+      ))}
+    </ol>
+    <div class="carousel-inner">
+      {slides.map((slide, i) => {
+        const Link = slide.link ? 'a' : 'div';
+        return (
+          <div class:list={['item', { active: i === 0 }]}>
+            <div class="slide-caption">
+              <Link href={slide.link} target={slide.link ? '_blank' : undefined}>
+                <p class="slide-title">{slide.title}</p>
+                <p class="slide-desc">{slide.description}</p>
+              </Link>
+            </div>
+            <div class="image-container">
+              <Link href={slide.link} target={slide.link ? '_blank' : undefined}>
+                <img src={sitePath(slide.image)} alt={`Slide ${i + 1}: ${slide.title}`} />
+              </Link>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+    {slides.length > 1 && (
+      <>
+        <button type="button" class="left carousel-control" aria-label="Previous"></button>
+        <button type="button" class="right carousel-control" aria-label="Next"></button>
+      </>
+    )}
+  </section>
+)}
+
+<style>
+  .carousel { border-radius: 3px; margin: 20px 26px 20px 15px; }
+  .item { text-align: center; }
+  .item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgb(0 0 0 / 10%);
+  }
+  .image-container { height: 400px; padding: 17px 0 24px; }
+  .image-container > * {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+  .image-container img { margin: 0; max-width: 95%; max-height: 95%; }
+
+  .slide-caption { position: relative; z-index: 2; padding: 10px 15px 0; color: black; }
+  .slide-caption a { text-decoration: none; color: inherit; }
+  .slide-title { margin: 0; font-size: 32px; font-weight: 600; }
+  .slide-desc { margin: 0; font-size: 22px; font-weight: 300; }
+
+  button { border: none; padding: 0; background: transparent; }
+  button:focus-visible { outline: 2px solid #337ab7; }
+  .carousel-indicators { bottom: -10px; }
+  .carousel-indicators li { position: relative; margin-inline: 3px; }
+  .carousel-indicators button { position: absolute; inset: -3px; border-radius: 50%; }
+  .carousel-control { z-index: 3; }
+  .carousel-control::after {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 48px;
+    font-weight: 300;
+    color: white;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 60%);
+  }
+  .carousel-control.left::after { content: '‹'; left: 20px; }
+  .carousel-control.right::after { content: '›'; right: 20px; }
+
+  @media (max-width: 991px) {
+    .image-container { height: 300px; }
+    .slide-title { font-size: 28px; }
+    .slide-desc { font-size: 18px; }
+    .slide-caption {
+      position: absolute;
+      top: 10px;
+      left: 1.5%;
+      width: 97%;
+      background: rgb(255 255 255 / 85%);
+      border-radius: 4px;
+      padding: 4px 6px;
+    }
+  }
+  @media (max-width: 767px) {
+    .carousel { margin-inline: 0; }
+    .image-container { height: 220px; }
+    .slide-title { font-size: 20px; }
+    .slide-desc { font-size: 14px; }
+    .carousel-control::after { font-size: 32px; }
+    .slide-caption { top: 8px; padding: 5px 10px 0; overflow-wrap: anywhere; }
+  }
+</style>
+
+<script>
+  const carousel = document.querySelector<HTMLElement>('#carousel');
+  if (carousel && carousel.querySelectorAll('.item').length > 1) {
+    const items = carousel.querySelectorAll<HTMLElement>('.item');
+    const dots = carousel.querySelectorAll('li');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+
+    function show(index: number) {
+      const next = (index + items.length) % items.length;
+      if (next === current) return;
+      const direction = index > current ? 1 : -1;
+      items[current].classList.remove('active');
+      items[next].classList.add('active');
+      if (!reducedMotion.matches) {
+        items[next].animate(
+          [{ transform: `translateX(${direction * 100}%)` }, { transform: 'translateX(0)' }],
+          { duration: 500, easing: 'ease-in-out' },
+        );
+      }
+      dots[current].classList.remove('active');
+      dots[next].classList.add('active');
+      dots[current].querySelector('button')!.ariaCurrent = 'false';
+      dots[next].querySelector('button')!.ariaCurrent = 'true';
+      current = next;
+    }
+
+    dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+    carousel.querySelector('.left')!.addEventListener('click', () => show(current - 1));
+    carousel.querySelector('.right')!.addEventListener('click', () => show(current + 1));
+    carousel.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+    setInterval(() => {
+      if (!document.hidden && !reducedMotion.matches && !carousel.matches(':hover, :focus-within')) {
+        show(current + 1);
+      }
+    }, 4000);
+  }
+</script>

@@ -1,4 +1,4 @@
-"""Add missing Google Scholar citations as individual Decap/Jekyll entries."""
+"""Add missing Google Scholar citations as individual Decap entries."""
 
 import argparse
 from datetime import date

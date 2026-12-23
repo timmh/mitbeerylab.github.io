@@ -1,0 +1,39 @@
+@use "bootstrap" with ($icon-font-path: "/fonts/", $grid-float-breakpoint: 992px);
+
+body {
+  padding-top: 70px;
+  background-color: #fefeff;
+  font-family: "Gill Sans MT", "Gill Sans", Calibri, sans-serif;
+  font-weight: 250;
+}
+
+h1 { margin-bottom: 44px; }
+
+img {
+  margin: 17px 0 24px;
+  border-radius: 2%;
+  max-width: 100%;
+}
+
+#research img { display: block; width: 70%; margin-inline: auto; }
+#homeid img { margin: 0; border-radius: 5%; }
+
+.container-fluid {
+  margin-inline: auto;
+  max-width: 1200px;
+}
+
+.col-sm-1, .col-sm-2, .col-sm-3, .col-sm-5, .col-sm-6,
+.col-sm-7, .col-sm-8, .col-sm-9, .col-sm-10, .col-sm-11, .col-sm-12 {
+  padding-inline: 16px;
+}
+
+.col-sm-4 { padding-inline: 26px; }
+
+@media (max-width: 991px) {
+  body { padding-top: 85px; }
+}
+
+@media (max-width: 767px) {
+  body { padding-top: 95px; }
+}

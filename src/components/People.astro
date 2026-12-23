@@ -1,0 +1,69 @@
+---
+import Site from '../layouts/Site.astro';
+import Profile from './Profile.astro';
+import { alumni, grads, photos, pi, postdocs, students } from '../lib/data';
+import { sitePath } from '../lib/paths';
+
+interface Props { view?: 'stacked' | 'sections' | 'together' }
+const { view = 'stacked' } = Astro.props;
+const stacked = view === 'stacked';
+const groups = view === 'sections' ? [
+  { title: 'Principal Investigator', members: [pi] },
+  { title: 'Postdoctoral Associates & Fellows and Research Scientists', members: postdocs },
+  { title: 'Graduate Students', members: grads },
+] : [{ title: '', members: [pi, ...postdocs, ...grads] }];
+---
+<Site title="BeeryLab • People" excerpt="BeeryLab: People" id="gridid">
+  <h1>People</h1>
+  {photos.map(photo => (
+    <figure class="text-center">
+      <img class="group-pic" src={sitePath(`images/grouppic/${photo.name}`)} alt="Group photo" />
+      <i>{photo.description}</i>
+    </figure>
+  ))}
+  {groups.map(group => (
+    <>
+      {group.title && <h2 class="text-center">{group.title}</h2>}
+      <div class:list={{ grid: !stacked, row: !stacked }}>
+        {group.members.map(member => <Profile member={member} stacked={stacked} />)}
+      </div>
+    </>
+  ))}
+  {students.map(group => (group.members.length > 0 || !stacked) && (
+    <>
+      <h2 class:list={{ 'text-center': !stacked }}>{group.title}</h2>
+      <ul class:list={['list-unstyled', { grid: !stacked, 'text-center': !stacked }]}>
+        {group.members.map(member => (
+          <li>
+            <span class="name">{member.name}</span>
+            {member.info && <><br /><span class="info">{member.info}</span></>}
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+  <hr />
+  <h2>Lab Alumni</h2>
+  <ul class:list={{ 'list-unstyled': stacked }}>
+    {alumni.map(member => (
+      <li>
+        {member.link ? <a href={member.link} class="name">{member.name}</a> : <span class="name">{member.name}</span>}
+        <span class="info">({member.previous}){member.current && ` → ${member.current}`}</span>
+      </li>
+    ))}
+  </ul>
+</Site>
+
+<style>
+  .group-pic { display: block; width: 100%; margin: 0 auto 16px; }
+  h2 { padding: 20px 0 10px; }
+  .grid { display: grid; row-gap: 24px; }
+  .grid::before, .grid::after { display: none; }
+  @media (min-width: 768px) {
+    .grid:not(:has(> :only-child)) { grid-template-columns: repeat(3, 1fr); }
+  }
+  .list-unstyled li { margin-bottom: 8px; }
+  .list-unstyled .name { font-size: 1.1em; }
+  .list-unstyled a { color: inherit; text-decoration: underline #bbb; text-underline-offset: 0.15em; }
+  .list-unstyled .info { color: #666; font-size: 0.9em; }
+</style>

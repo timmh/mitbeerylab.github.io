@@ -1,0 +1,7 @@
+---
+import Site from '../layouts/Site.astro';
+import { Content, frontmatter } from '../../_pages/positions.md';
+---
+<Site title={frontmatter.title} excerpt={frontmatter.excerpt}>
+  <Content />
+</Site>

@@ -1,0 +1,25 @@
+---
+import Site from '../layouts/Site.astro';
+import Carousel from '../components/Carousel.astro';
+import News from '../components/News.astro';
+import { sitePath } from '../lib/paths';
+import { Content, frontmatter } from '../../_pages/home.md';
+---
+<Site title={frontmatter.title} excerpt={frontmatter.excerpt} id={null}>
+  <Carousel />
+  <div id="homeid" class="col-sm-8">
+    <Content />
+  </div>
+  <aside id="newsid" class="col-sm-4">
+    <div class="well">
+      <h4>RECENT NEWS</h4>
+      <hr />
+      <News limit={4} />
+      <p><a href={sitePath('news')}>... see more</a></p>
+    </div>
+  </aside>
+</Site>
+
+<style>
+  #newsid .well { padding-top: 6px; font-size: 12px; }
+</style>
