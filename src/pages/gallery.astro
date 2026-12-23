@@ -1,7 +1,10 @@
 ---
 import Site from '../layouts/Site.astro';
-import { gallery } from '../lib/data';
+import { gallery as published } from '../lib/data';
 import { sitePath } from '../lib/paths';
+
+interface Props { gallery?: typeof published }
+const { gallery = published } = Astro.props;
 ---
 <Site title="BeeryLab • Gallery" excerpt="Photos of the BeeryLab team.">
   <h1>Gallery</h1>
@@ -9,7 +12,7 @@ import { sitePath } from '../lib/paths';
   {gallery.length ? (
     <div class="gallery-grid">
       {gallery.map(photo => {
-        const src = sitePath(`images/gallerypic/${photo.image}`);
+        const src = photo.image ? sitePath(`images/gallerypic/${photo.image}`) : undefined;
         return (
           <div class="gallery-item col-xs-12 col-sm-6 col-md-4">
             <a class="gallery-thumb" href={src}>
@@ -45,18 +48,6 @@ import { sitePath } from '../lib/paths';
   dialog button.close { margin-bottom: 12px; }
 </style>
 <script>
-  const modal = document.querySelector<HTMLDialogElement>('#gallery-modal')!;
-  const image = modal.querySelector('img')!;
-  document.querySelectorAll<HTMLAnchorElement>('.gallery-thumb').forEach(link => {
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-      event.preventDefault();
-      image.src = link.href;
-      image.alt = link.querySelector('img')!.alt;
-      modal.showModal();
-    });
-  });
-  modal.addEventListener('click', event => {
-    if (event.target === modal) modal.close();
-  });
+  import { initGallery } from '../lib/initGallery';
+  initGallery(document);
 </script>

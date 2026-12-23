@@ -1,0 +1,60 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import ThemeFilter from './ThemeFilter.astro';
+import Badges from './Badges.astro';
+import { pi, resolveThemes } from '../lib/data';
+import { sitePath } from '../lib/paths';
+
+interface Props { withThemes?: boolean; papers: CollectionEntry<'publications'>['data'][] }
+const { withThemes, papers } = Astro.props;
+const scholar = pi.google_scholar ? new URL(pi.google_scholar) : null;
+scholar?.searchParams.set('view_op', 'list_works');
+scholar?.searchParams.set('sortby', 'pubdate');
+---
+<Site title="BeeryLab • Publications" excerpt="Publications." id="publications">
+  <h1>Publications</h1>
+  <p>
+    See {scholar && <><a href={scholar}>Google Scholar</a> for the full list and </>}
+    <a href={sitePath('projects')}>Projects</a> for details on work led by the lab.
+  </p>
+  {withThemes && <ThemeFilter />}
+  <hr />
+  {papers.map(pub => {
+    const themes = withThemes ? resolveThemes(pub.themes) : [];
+    return (
+      <div class="publication-item" data-themes={withThemes ? JSON.stringify(themes.map(theme => theme.name)) : undefined}>
+        <p class="hanging-indent">
+          {pub.paper_url ? <a href={pub.paper_url}>{pub.title}</a> : pub.title}{pub.title && !/[.?!]$/.test(pub.title) && '.'}
+          {pub.authors}{pub.authors && !pub.authors.endsWith('.') && '.'}
+          {pub.journal && (
+            <><em>{pub.journal}</em>{pub.volume && ` ${pub.volume}${pub.issue ? `(${pub.issue})` : ''}`}{pub.pages && `, ${pub.pages}`}.</>
+          )}
+          {pub.year && `(${pub.year})`}
+          {pub.doi ? `DOI: ${pub.doi}` : pub.preprint && <em>preprint: {pub.preprint}</em>}
+        </p>
+        {(pub.preprint_url || themes.length > 0) && (
+          <p class="supplement">
+            {pub.preprint_url && <a href={pub.preprint_url} class="btn btn-xs btn-primary">Preprint</a>}
+            <Badges themes={themes} />
+          </p>
+        )}
+      </div>
+    );
+  })}
+</Site>
+<style>
+  .hanging-indent { margin-left: 20px; text-indent: -20px; }
+  .supplement { margin-left: 20px; margin-top: -11px; }
+  .btn-xs {
+    padding: 2px 5px;
+    font-size: 9px;
+    line-height: 1.5;
+    border-radius: 3px;
+    border: none;
+    box-shadow: none;
+    background-color: #0059b3;
+    color: white;
+  }
+  .btn-xs:hover, .btn-xs:focus, .btn-xs:active { background-color: #011f4b; }
+</style>

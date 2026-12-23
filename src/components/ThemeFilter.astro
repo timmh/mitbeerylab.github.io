@@ -1,21 +1,15 @@
 ---
 import Badges from './Badges.astro';
-import { themes } from '../lib/data';
+import { themes as published } from '../lib/data';
+
+interface Props { themes?: typeof published }
+const { themes = published } = Astro.props;
 ---
 <p>
   <strong>Research Themes:</strong> (select to filter)
   <Badges themes={themes} controls />
 </p>
 <script>
-  const filters = [...document.querySelectorAll<HTMLButtonElement>('button[data-theme]')];
-  const entries = [...document.querySelectorAll<HTMLElement>('[data-themes]')].map(item => ({
-    item, themes: JSON.parse(item.dataset.themes!) as string[],
-  }));
-  filters.forEach(button => button.addEventListener('click', () => {
-    button.ariaPressed = String(button.ariaPressed !== 'true');
-    const active = filters.filter(filter => filter.ariaPressed === 'true');
-    for (const { item, themes } of entries) {
-      item.hidden = !active.every(filter => themes.includes(filter.dataset.theme!));
-    }
-  }));
+  import { initThemeFilters } from '../lib/initThemeFilters';
+  initThemeFilters(document);
 </script>

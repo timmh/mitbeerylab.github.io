@@ -21,7 +21,7 @@ const links = [
 <article class:list={['profile', { row: stacked, stacked }]}>
   <div class:list={{ 'col-sm-2': stacked }}>
     <div class="image-cropper">
-      <img class="person-pic" src={sitePath(`images/teampic/${member.photo}`)} alt={`${member.name} photo`} />
+      <img class="person-pic" src={member.photo ? sitePath(`images/teampic/${member.photo}`) : undefined} alt={`${member.name} photo`} />
     </div>
   </div>
   <div class:list={['bio', { 'col-sm-10': stacked }]}>

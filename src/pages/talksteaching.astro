@@ -1,10 +1,14 @@
 ---
 import Site from '../layouts/Site.astro';
-import { activities } from '../lib/data';
+import { activities as published, newestFirst } from '../lib/data';
+
+interface Props { activities?: typeof published }
+const activities = newestFirst(Astro.props.activities ?? published, item => item.publish_date);
 
 const month = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
 
 function formatDate(isoDate: string, talk: boolean) {
+  if (!isoDate || !Number.isFinite(Date.parse(isoDate))) return '';
   const [year, , day] = isoDate.split('-');
   return `${talk ? day + ' ' : ''}${month.format(new Date(isoDate))} ${year}`;
 }
@@ -49,13 +53,6 @@ function formatDate(isoDate: string, talk: boolean) {
   .outreach-date { color: #666; font-weight: 600; margin-left: 4px; }
 </style>
 <script>
-  const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
-  const items = document.querySelectorAll<HTMLElement>('.outreach-item');
-  filters.forEach(button => button.addEventListener('click', () => {
-    button.ariaPressed = String(button.ariaPressed !== 'true');
-    const active = filters.filter(filter => filter.ariaPressed === 'true');
-    items.forEach(item => {
-      item.hidden = !!active.length && !active.some(filter => filter.dataset.filter === item.dataset.type);
-    });
-  }));
+  import { initActivityFilters } from '../lib/initActivityFilters';
+  initActivityFilters(document);
 </script>

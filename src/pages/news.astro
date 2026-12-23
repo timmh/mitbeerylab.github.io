@@ -1,8 +1,11 @@
 ---
 import Site from '../layouts/Site.astro';
 import News from '../components/News.astro';
+import type { news } from '../lib/data';
+
+interface Props { news?: typeof news }
 ---
 <Site title="BeeryLab • News" excerpt="BeeryLab at MIT.">
   <h1>News</h1>
-  <News />
+  <News news={Astro.props.news} />
 </Site>

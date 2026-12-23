@@ -1,4 +1,4 @@
-# GitHub Pages builds the public Astro site. Netlify serves just Decap.
+# GitHub Pages hosts the public site. Netlify serves the editor and preview bundle.
 [build]
-  command = "test -s admin/index.html && test -s admin/config.yml"
-  publish = "admin"
+  command = "npm run build:cms"
+  publish = "dist-cms"

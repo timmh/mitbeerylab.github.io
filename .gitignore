@@ -1,5 +1,7 @@
 node_modules/
 dist/
+dist-cms/
+public/admin/
 .astro/
 .netlify/
 .DS_Store

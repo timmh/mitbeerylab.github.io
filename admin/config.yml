@@ -12,7 +12,7 @@ site_url: https://timm.haucke.xyz/mitbeerylab.github.io
 media_folder: public/images/uploads
 public_folder: images/uploads
 editor:
-  preview: false
+  preview: true
 
 collections:
   - name: publications

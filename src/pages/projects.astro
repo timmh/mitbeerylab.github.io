@@ -2,17 +2,21 @@
 import Site from '../layouts/Site.astro';
 import Badges from '../components/Badges.astro';
 import ThemeFilter from '../components/ThemeFilter.astro';
-import { projects, resolveThemes } from '../lib/data';
+import { projects as published, themes as palette, newestFirst, resolveThemes } from '../lib/data';
 import { sitePath } from '../lib/paths';
+
+interface Props { projects?: typeof published; themes?: typeof palette }
+const { projects: entries = published, themes: available = palette } = Astro.props;
+const projects = newestFirst(entries, project => project.publication_date);
 ---
 <Site title="BeeryLab • Projects" excerpt="Projects.">
   <h1>Projects</h1>
   <p>Led by students and postdocs in the group with summaries and links to code, data, demos, and papers.</p>
-  <ThemeFilter />
+  <ThemeFilter themes={available} />
   <hr />
   <div class="row projects">
     {projects.map(project => {
-      const themes = resolveThemes(project.themes);
+      const themes = resolveThemes(project.themes, available);
       return (
         <article
           class:list={['software-item', 'col-sm-6', { deprecated: project.deprecated }]}
@@ -21,7 +25,7 @@ import { sitePath } from '../lib/paths';
           <div class="well">
             {project.image && <img src={sitePath(project.image)} alt="" class="software-img" />}
             <strong class="project-title">{project.title}</strong>
-            <span class="project-year">({project.publication_date.slice(0, 4)})</span>
+            {project.publication_date && <span class="project-year">({project.publication_date.slice(0, 4)})</span>}
             <div class="clearfix"></div>
             {project.links?.map(link => (
               <div><strong>{link.label}:</strong> <a href={link.url}>{link.url}</a></div>
